@@ -1,0 +1,25 @@
+import { FiAlertCircle, FiCheckCircle, FiInfo, FiX } from 'react-icons/fi';
+import { useTasks } from '../context/TaskContext';
+
+const ICONS = { success: FiCheckCircle, danger: FiAlertCircle, info: FiInfo };
+
+export default function Toast() {
+  const { toasts, dismissToast } = useTasks();
+
+  return (
+    <div className="toast-stack" aria-live="polite">
+      {toasts.map((toast) => {
+        const Icon = ICONS[toast.type] || FiCheckCircle;
+        return (
+          <div key={toast.id} className={`tf-toast tf-toast-${toast.type}`} role="status">
+            <Icon className="tf-toast-icon" aria-hidden="true" />
+            <span>{toast.message}</span>
+            <button type="button" aria-label="Dismiss notification" onClick={() => dismissToast(toast.id)}>
+              <FiX />
+            </button>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
